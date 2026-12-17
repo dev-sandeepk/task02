@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login & Registration | Sandeep Kumar</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Reusable Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark custom-navbar fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-semibold d-flex align-items-center gap-2" href="#home">
+        <i class="bi bi-shield-lock-fill text-accent"></i>
+        <span>Sandeep Kumar</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#auth-section">Account</a></li>
+          <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero + Auth Section -->
+  <main id="home" class="hero-section d-flex align-items-center">
+    <div class="container py-5 mt-5">
+      <div class="row align-items-center g-5">
+
+        <!-- Left Info Column (hidden on extra small if needed, visible md+) -->
+        <div class="col-lg-6 text-white fade-in-up">
+          <span class="badge bg-accent-subtle text-accent mb-3 px-3 py-2 rounded-pill">
+            Government Engineering College, Siwan
+          </span>
+          <h1 class="display-5 fw-bold mb-3">
+            Modern, Responsive <span class="text-accent">Authentication UI</span>
+          </h1>
+          <p class="lead text-light-muted mb-4">
+            A mobile-first Login & Registration interface built with Bootstrap 5, custom CSS animations, real-time JavaScript validation, and AJAX availability checking.
+          </p>
+          <div class="d-none d-md-flex flex-wrap gap-3">
+            <div class="info-pill"><i class="bi bi-phone me-2 text-accent"></i>Mobile-First</div>
+            <div class="info-pill"><i class="bi bi-check2-circle me-2 text-accent"></i>Live Validation</div>
+            <div class="info-pill"><i class="bi bi-lightning-charge me-2 text-accent"></i>AJAX Ready</div>
+          </div>
+        </div>
+
+        <!-- Right Auth Card Column -->
+        <div class="col-lg-6" id="auth-section">
+          <div class="auth-card shadow-lg mx-auto fade-in-up delay-1">
+
+            <!-- Mode Toggle Tabs -->
+            <div class="auth-tabs d-flex mb-4" role="tablist">
+              <button class="tab-btn active flex-fill" id="loginTabBtn" type="button" onclick="switchTab('login')">
+                <i class="bi bi-box-arrow-in-right me-1"></i> Login
+              </button>
+              <button class="tab-btn flex-fill" id="registerTabBtn" type="button" onclick="switchTab('register')">
+                <i class="bi bi-person-plus me-1"></i> Register
+              </button>
+            </div>
+
+            <!-- Alert Box -->
+            <div id="formAlert" class="alert d-none py-2 px-3 small" role="alert"></div>
+
+            <!-- LOGIN FORM -->
+            <form id="loginForm" novalidate>
+              <div class="mb-3">
+                <label for="loginEmail" class="form-label">Email Address</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                  <input type="email" class="form-control" id="loginEmail" placeholder="your@gmail.com" required />
+                </div>
+                <div class="invalid-feedback d-block" id="loginEmailError"></div>
+              </div>
+
+              <div class="mb-3">
+                <label for="loginPassword" class="form-label">Password</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                  <input type="password" class="form-control" id="loginPassword" placeholder="Enter your password" required />
+                  <button class="btn btn-outline-secondary toggle-pass" type="button" data-target="loginPassword" aria-label="Toggle password visibility">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                </div>
+                <div class="invalid-feedback d-block" id="loginPasswordError"></div>
+              </div>
+
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="rememberMe" />
+                  <label class="form-check-label small" for="rememberMe">Remember me</label>
+                </div>
+                <a href="#" class="small text-accent text-decoration-none" data-bs-toggle="modal" data-bs-target="#forgotModal">Forgot password?</a>
+              </div>
+
+              <button type="submit" class="btn btn-accent w-100 py-2 fw-semibold">
+                Sign In <i class="bi bi-arrow-right ms-1"></i>
+              </button>
+            </form>
+
+            <!-- REGISTER FORM -->
+            <form id="registerForm" class="d-none" novalidate>
+              <div class="mb-3">
+                <label for="regName" class="form-label">Full Name</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-person"></i></span>
+                  <input type="text" class="form-control" id="regName" placeholder="Sandeep Kumar" required />
+                </div>
+                <div class="invalid-feedback d-block" id="regNameError"></div>
+              </div>
+
+              <div class="mb-3">
+                <label for="regUsername" class="form-label">Username</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-at"></i></span>
+                  <input type="text" class="form-control" id="regUsername" placeholder="Choose a username (try: admin)" required />
+                </div>
+                <div class="small mt-1" id="usernameStatus"></div>
+                <div class="invalid-feedback d-block" id="regUsernameError"></div>
+              </div>
+
+              <div class="mb-3">
+                <label for="regEmail" class="form-label">Email Address</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                  <input type="email" class="form-control" id="regEmail" placeholder="sandeepk572y@gmail.com" required />
+                </div>
+                <div class="small mt-1" id="emailStatus"></div>
+                <div class="invalid-feedback d-block" id="regEmailError"></div>
+              </div>
+
+              <div class="row g-2 mb-3">
+                <div class="col-md-6">
+                  <label for="regPassword" class="form-label">Password</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                    <input type="password" class="form-control" id="regPassword" placeholder="Min 6 chars" required />
+                    <button class="btn btn-outline-secondary toggle-pass" type="button" data-target="regPassword" aria-label="Toggle password visibility">
+                      <i class="bi bi-eye"></i>
+                    </button>
+                  </div>
+                  <div class="invalid-feedback d-block" id="regPasswordError"></div>
+                </div>
+                <div class="col-md-6">
+                  <label for="regConfirmPassword" class="form-label">Confirm Password</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-shield-check"></i></span>
+                    <input type="password" class="form-control" id="regConfirmPassword" placeholder="Repeat password" required />
+                    <button class="btn btn-outline-secondary toggle-pass" type="button" data-target="regConfirmPassword" aria-label="Toggle password visibility">
+                      <i class="bi bi-eye"></i>
+                    </button>
+                  </div>
+                  <div class="invalid-feedback d-block" id="regConfirmPasswordError"></div>
+                </div>
+              </div>
+
+              <div class="form-check mb-4">
+                <input class="form-check-input" type="checkbox" id="agreeTerms" required />
+                <label class="form-check-label small" for="agreeTerms">
+                  I agree to the terms and conditions.
+                </label>
+                <div class="invalid-feedback d-block" id="agreeTermsError"></div>
+              </div>
+
+              <button type="submit" class="btn btn-accent w-100 py-2 fw-semibold">
+                Create Account <i class="bi bi-check2 ms-1"></i>
+              </button>
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Features Section -->
+  <section id="features" class="py-5 bg-surface">
+    <div class="container py-3">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold">Included Features</h2>
+        <p class="text-muted mb-0">Built with Bootstrap 5 Grid, Custom CSS, JavaScript, and AJAX</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="feature-card h-100 p-4 rounded-4">
+            <div class="icon-box mb-3"><i class="bi bi-layout-text-window-reverse"></i></div>
+            <h5 class="fw-semibold">Bootstrap 5 Responsive</h5>
+            <p class="text-muted small mb-0">Adapts smoothly across mobile, tablet, and desktop screens with reusable navbar and footer components.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="feature-card h-100 p-4 rounded-4">
+            <div class="icon-box mb-3"><i class="bi bi-shield-check"></i></div>
+            <h5 class="fw-semibold">Form Validation & Toggles</h5>
+            <p class="text-muted small mb-0">Real-time email format check, password match verification, and show/hide password toggle icons.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="feature-card h-100 p-4 rounded-4">
+            <div class="icon-box mb-3"><i class="bi bi-arrow-repeat"></i></div>
+            <h5 class="fw-semibold">AJAX Availability Check</h5>
+            <p class="text-muted small mb-0">Checks whether a username or email already exists without reloading the page (works with dummy PHP or JS fallback).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Forgot Password Modal -->
+  <div class="modal fade" id="forgotModal" tabindex="-1" aria-labelledby="forgotModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-semibold" id="forgotModalLabel">Reset Password</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small text-muted">Enter your registered email to receive a password reset link (demo).</p>
+          <input type="email" class="form-control mb-3" id="resetEmail" placeholder="sandeepk572y@gmail.com" />
+          <div id="resetMsg" class="small"></div>
+        </div>
+        <div class="modal-footer border-0 pt-0">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-accent" onclick="sendResetDemo()">Send Link</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reusable Footer -->
+  <footer id="contact" class="custom-footer py-4 text-white">
+    <div class="container">
+      <div class="row align-items-center gy-3">
+        <div class="col-md-6 text-center text-md-start">
+          <p class="mb-0 fw-semibold">Sandeep Kumar</p>
+          <p class="mb-0 small text-light-muted">Government Engineering College, Siwan</p>
+        </div>
+        <div class="col-md-6 text-center text-md-end d-flex justify-content-center justify-content-md-end gap-3">
+          <a href="mailto:sandeepk572y@gmail.com" class="footer-link" title="Email">
+            <i class="bi bi-envelope-fill"></i>
+          </a>
+          <a href="https://github.com/dev-sandeepk/" target="_blank" rel="noopener noreferrer" class="footer-link" title="GitHub">
+            <i class="bi bi-github"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/sandeep-kumar-24673036a/" target="_blank" rel="noopener noreferrer" class="footer-link" title="LinkedIn">
+            <i class="bi bi-linkedin"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="script.js"></script>
+</body>
+</html>
